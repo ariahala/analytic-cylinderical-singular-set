@@ -1,0 +1,52 @@
+# Higher regularity and analyticity of $C^{1,\alpha}$ singular strata
+
+**Aria Halavati and Luca Spolaor**
+
+[Read the paper (PDF)](paper.pdf) · [Explore the proof map](PROOF_MAP.md) · [Install and build](INSTALL.md) · [Check the axioms](Check.lean)
+
+How smoothly can a singular set vary near a cylindrical tangent cone? Under the hypotheses of **Theorem A** for minimal submanifolds, the singular set is locally a real-analytic graph and the tangent cylinders vary real analytically along it.
+
+At a point $(\Phi_0(y),y)$, the tilt of the cylinder is determined by the derivative of the graph. The parameter $b_y$ describes the cross-section, which the tilt alone need not determine. The Lean proof establishes real analyticity of both maps on a smaller ball.
+
+$$
+y \longmapsto \Phi_0(y)
+\qquad\text{and}\qquad
+y \longmapsto \bigl(D\Phi_0(y), b_y\bigr).
+$$
+
+## What Lean proves
+
+| Paper | Formalization |
+| --- | --- |
+| Theorem A, p. 4 | [Proof of the analytic upgrade](Schauder/Analyticity/TheoremAProof.lean#L14) for a multiplicity-one stationary varifold under the stated geometric hypotheses. |
+| Proposition 2.6, p. 18 | Simon’s geometric conclusions enter as explicit [hypotheses](Schauder/Analyticity/GeometricParametrization/SimonInput/SimonData.lean#L47). These include the initial graph, unique tangent cylinders and quantitative decay. |
+| Proposition 6.9 and Remark 8.2, pp. 68 and 77 | [Fixed-domain estimate for harmonic maps](Schauder/Proposition69Proof.lean#L9), including spine traces and the [Neumann estimate](Schauder/Remark82Proof.lean#L17). The full proof of Theorem B remains outside the formalization. |
+
+## Read the proof
+
+Start with **Figure 1.2 and §1.4 on page 7** of the [paper](paper.pdf). The [proof map](PROOF_MAP.md) follows the argument from the geometric coordinates through the weighted Schauder estimates to analytic traces. Its [index by proposition number](PROOF_MAP.md#results-by-number) links directly to the Lean declarations.
+
+For a short route through the code, open [the conclusion](Schauder/Analyticity/TheoremA.lean#L23-L40), then [the hypotheses and quantified statement](Schauder/Analyticity/TheoremA.lean#L45-L61), then [the proof](Schauder/Analyticity/TheoremAProof.lean#L14). The fields `analytic_graph` and `analytic_parameters` correspond to the two maps above.
+
+## Build and verify
+
+With [Git](https://git-scm.com/downloads) and [Elan](https://lean-lang.org/install/) installed, run the following in a terminal. The repository root is the Lean project.
+
+```sh
+git clone https://github.com/ariahala/analytic-cylinderical-singular-set.git
+cd analytic-cylinderical-singular-set
+lean --version
+lake exe cache get
+lake build
+lake env lean Check.lean
+```
+
+The [installation guide](INSTALL.md) covers Windows, macOS and Linux, a smaller Tau Ceti download, the first build, and how to interpret the axiom reports. For the smaller download, follow that guide **before running Lake**.
+
+The project uses [Lean 4.36.0](lean-toolchain), [Mathlib 4.36.0](https://github.com/leanprover-community/mathlib4/tree/v4.36.0) and [Tau Ceti](https://github.com/TauCetiProject/TauCeti/tree/d91980bdc255e6e50506be147ad9bcb88eb9fcc0). The [Lake manifest](lake-manifest.json) pins the exact dependency revisions.
+
+## Citation and timestamps
+
+Aria Halavati and Luca Spolaor, *Higher regularity and analyticity of $C^{1,\alpha}$ singular strata*. When citing the formalization, include the Git revision you checked.
+
+See [OpenTimestamps](timestamps/) for the receipts and instructions for checking the PDF and the source revision.
