@@ -9,6 +9,7 @@ The PDF receipt covers the exact bytes of the article. The commit receipt covers
 | Object | Receipt | SHA-256 of stamped bytes |
 | --- | --- | --- |
 | [Article PDF](../paper.pdf) | [paper.pdf.ots](paper.pdf.ots) | `90e9e74c46c6f5b075d2668d2b120f63e3f815e1c6761f42c80d92ed9497261f` |
+| [Source revision 1efb3c362bdc](https://github.com/ariahala/analytic-cylinderical-singular-set/tree/1efb3c362bdca6ea812a067a69df7b8c19cb5653) | [1efb3c362bdc.commit.ots](1efb3c362bdca6ea812a067a69df7b8c19cb5653.commit.ots) | `ae123346bda54ae7b7b6f2efd190b0337318bd8c2cae7f13e9c1554288bb5227` |
 
 ## Original article and Lean sources
 
@@ -24,7 +25,7 @@ The **Lean ↗** links in the current article point to this fixed source revisio
 Use the [OpenTimestamps client](https://github.com/opentimestamps/opentimestamps-client) in a full clone of this project. The following commands run from the project root in Bash or Git Bash. They work on copies so the tracked receipts stay unchanged.
 
 ```sh
-rev=91ec21a6a68b7de28fb7e4c6a856e50d612f6f18
+rev=1efb3c362bdca6ea812a067a69df7b8c19cb5653
 work=$(mktemp -d)
 git cat-file commit "$rev" > "$work/$rev.commit"
 git hash-object -t commit "$work/$rev.commit"
