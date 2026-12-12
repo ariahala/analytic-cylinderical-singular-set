@@ -18,15 +18,15 @@ $$
 
 | Paper | Formalization |
 | --- | --- |
-| [Theorem A](paper/README.md#theorem-a), [p. 4](paper.pdf#page=4) | [Proof of the analytic upgrade](Schauder/Analyticity/TheoremAProof.lean#L14) for a multiplicity-one stationary varifold under the stated geometric hypotheses. |
-| [Proposition 2.6](paper/README.md#proposition-26), [p. 18](paper.pdf#page=18) | Simon’s geometric conclusions enter as explicit [hypotheses](Schauder/Analyticity/GeometricParametrization/SimonInput/SimonData.lean#L47). These include the initial graph, unique tangent cylinders and quantitative decay. |
-| [Proposition 6.9](paper/README.md#proposition-69) and [Remark 8.2](paper/README.md#remark-82) | [Fixed-domain estimate for harmonic maps](Schauder/Proposition69Proof.lean#L9), including spine traces and the [Neumann estimate](Schauder/Remark82Proof.lean#L17). The full proof of [Theorem B](paper/README.md#theorem-b) remains outside the formalization. |
+| [Theorem A, p. 4](paper.pdf#page=4) | [Proof of the analytic upgrade](Schauder/Analyticity/TheoremAProof.lean#L14) for a multiplicity-one stationary varifold under the stated geometric hypotheses. |
+| [Proposition 2.6, p. 18](paper.pdf#page=18) | Simon’s geometric conclusions enter as explicit [hypotheses](Schauder/Analyticity/GeometricParametrization/SimonInput/SimonData.lean#L47). These include the initial graph, unique tangent cylinders and quantitative decay. |
+| [Proposition 6.9, p. 68](paper.pdf#page=68) and [Remark 8.2, p. 77](paper.pdf#page=77) | [Fixed-domain estimate for harmonic maps](Schauder/Proposition69Proof.lean#L9), including spine traces and the [Neumann estimate](Schauder/Remark82Proof.lean#L17). The full proof of [Theorem B, p. 6](paper.pdf#page=6) remains outside the formalization. |
 
 ## Read the proof
 
-Start with [Figure 1.2](paper/README.md#figure-12) and [§1.4](paper/README.md#section-14) on [page 7](paper.pdf#page=7) of the paper. The [proof map](PROOF_MAP.md) follows the argument from the geometric coordinates through the weighted Schauder estimates to analytic traces. Its [index by proposition number](PROOF_MAP.md#results-by-number) links directly to the Lean declarations.
+Start with [Figure 1.2 and §1.4 on page 7](paper.pdf#page=7). The [proof map](PROOF_MAP.md) follows the argument from the geometric coordinates through the weighted Schauder estimates to analytic traces. Its [index by proposition number](PROOF_MAP.md#results-by-number) links directly to the Lean declarations.
 
-The [Schauder proof map](SCHAUDER_PROOF_MAP.md) follows each spectral block and explains how the estimates combine for minimal submanifolds and harmonic maps. Select a result in either map to read its [typeset statement](paper/README.md). In the [PDF](paper.pdf), each **Lean ↗** margin link opens a corresponding declaration in the pinned source revision.
+The [Schauder proof map](SCHAUDER_PROOF_MAP.md) follows each spectral block and explains how the estimates combine for minimal submanifolds and harmonic maps. Both maps link each result to its page in the PDF. In the other direction, the **Lean ↗** links in the margins open the corresponding declarations in the pinned source revision.
 
 For a short route through the code, open [the conclusion](Schauder/Analyticity/TheoremA.lean#L23-L40), then [the hypotheses and quantified statement](Schauder/Analyticity/TheoremA.lean#L45-L61), then [the proof](Schauder/Analyticity/TheoremAProof.lean#L14). The fields `analytic_graph` and `analytic_parameters` correspond to the two maps above.
 
