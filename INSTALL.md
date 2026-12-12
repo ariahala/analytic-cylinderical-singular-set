@@ -2,7 +2,7 @@
 
 [Overview](README.md) · [Theorem A proof map](PROOF_MAP.md) · [Schauder proof map](SCHAUDER_PROOF_MAP.md) · [Paper](paper.pdf)
 
-To read the mathematics, start with [§1.4, p. 7](paper.pdf#page=7) and the [proof map](PROOF_MAP.md). To check the formalization on your computer, follow the steps below. The first build needs an internet connection and space for the Lean toolchain, the libraries and their compiled files. Later builds reuse those files.
+To read the mathematics, start with [§1.5, p. 7](paper.pdf#page=7) and the [proof map](PROOF_MAP.md). To check the formalization on your computer, follow the steps below. The first build needs an internet connection and space for the Lean toolchain, the libraries and their compiled files. Later builds reuse those files.
 
 ## 1. Install Git and Elan
 

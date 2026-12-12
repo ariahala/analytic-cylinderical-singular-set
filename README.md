@@ -24,7 +24,7 @@ $$
 
 ## Read the proof
 
-Start with [Figure 1.2 and §1.4 on page 7](paper.pdf#page=7). The [proof map](PROOF_MAP.md) follows the argument from the geometric coordinates through the weighted Schauder estimates to analytic traces. Its [index by proposition number](PROOF_MAP.md#results-by-number) links directly to the Lean declarations.
+Start with [Figure 1.2 and §1.5 on page 7](paper.pdf#page=7). The [proof map](PROOF_MAP.md) follows the argument from the geometric coordinates through the weighted Schauder estimates to analytic traces. Its [index by proposition number](PROOF_MAP.md#results-by-number) links directly to the Lean declarations.
 
 The [Schauder proof map](SCHAUDER_PROOF_MAP.md) follows each spectral block and explains how the estimates combine for minimal submanifolds and harmonic maps. Both maps link each result to its page in the PDF. In the other direction, the **Lean ↗** links in the margins open the corresponding declarations in the pinned source revision.
 
