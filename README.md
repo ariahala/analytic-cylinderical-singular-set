@@ -47,8 +47,8 @@ The [installation guide](INSTALL.md) covers Windows, macOS and Linux, a smaller 
 
 The project uses [Lean 4.36.0](lean-toolchain), [Mathlib 4.36.0](https://github.com/leanprover-community/mathlib4/tree/v4.36.0) and [Tau Ceti](https://github.com/TauCetiProject/TauCeti/tree/d91980bdc255e6e50506be147ad9bcb88eb9fcc0). The [Lake manifest](lake-manifest.json) pins the exact dependency revisions.
 
-## Citation and timestamps
+## Citation and timestamp
 
 Aria Halavati and Luca Spolaor, *Higher regularity and analyticity of $C^{1,\alpha}$ singular strata*. When citing the formalization, include the Git revision you checked.
 
-See [OpenTimestamps](timestamps/) for the receipts and instructions for checking the PDF and the source revision.
+The [OpenTimestamps receipt](timestamps/) covers the Git revision containing the article and Lean formalization. Follow the verification instructions there to check both.
