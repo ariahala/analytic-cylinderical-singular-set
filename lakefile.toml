@@ -18,3 +18,4 @@ rev = "d91980bdc255e6e50506be147ad9bcb88eb9fcc0"
 
 [[lean_lib]]
 name = "Schauder"
+srcDir = "LEAN"

@@ -4,16 +4,16 @@
 
 **How do tangent cylinders vary along the singular set?**
 
-The graph of the singular set determines the tilt of each cylinder. When nearby minimal links form a nontrivial family, the cross-section carries additional information. In [Theorem A, p. 4](paper.pdf#page=4), the [Lean proof](Schauder/Analyticity/TheoremAProof.lean#L14) shows that both the graphing function $\Phi_0$ and the full parameter map
+The graph of the singular set determines the tilt of each cylinder. When nearby minimal links form a nontrivial family, the cross-section carries additional information. In [Theorem A, p. 4](paper.pdf#page=4), the [Lean proof](LEAN/Schauder/Analyticity/TheoremAProof.lean#L14) shows that both the graphing function $\Phi_0$ and the full parameter map
 $y \mapsto (D\Phi_0(y), b_y)$ are real analytic on a smaller ball.
 
 ## Where the proof begins
 
-The [formal statement](Schauder/Analyticity/TheoremA.lean#L45-L61) separates the model cone from the particular surface. For a minimal cone with [integrable degree-one Jacobi fields](Schauder/Analyticity/Foundations/StandingHypotheses/LinkModel.lean#L43), Lean constructs a normalized analytic family of nearby minimal links. For fixed constants in Simon’s estimates, the smallness threshold for the excess is uniform over the admissible multiplicity-one stationary varifolds.
+The [formal statement](LEAN/Schauder/Analyticity/TheoremA.lean#L45-L61) separates the model cone from the particular surface. For a minimal cone with [integrable degree-one Jacobi fields](LEAN/Schauder/Analyticity/Foundations/StandingHypotheses/LinkModel.lean#L43), Lean constructs a normalized analytic family of nearby minimal links. For fixed constants in Simon’s estimates, the smallness threshold for the excess is uniform over the admissible multiplicity-one stationary varifolds.
 
-**Simon’s cylindrical theorem ([Proposition 2.6, p. 18](paper.pdf#page=18)) is an input.** Along with [initial closeness](Schauder/Analyticity/GeometricParametrization/SimonInput/SimonData.lean#L38), the proof assumes [`SimonData`](Schauder/Analyticity/GeometricParametrization/SimonInput/SimonData.lean#L47). This gives a $C^{1,\sigma}$ graph of the density stratum, unique tangent cylinders with Hölder continuous parameters, power decay of the excess, and annular graph estimates away from the stratum.
+**Simon’s cylindrical theorem ([Proposition 2.6, p. 18](paper.pdf#page=18)) is an input.** Along with [initial closeness](LEAN/Schauder/Analyticity/GeometricParametrization/SimonInput/SimonData.lean#L38), the proof assumes [`SimonData`](LEAN/Schauder/Analyticity/GeometricParametrization/SimonInput/SimonData.lean#L47). This gives a $C^{1,\sigma}$ graph of the density stratum, unique tangent cylinders with Hölder continuous parameters, power decay of the excess, and annular graph estimates away from the stratum.
 
-The [conclusion](Schauder/Analyticity/TheoremA.lean#L23-L40) concerns the **same** graph and cylinder parameters. It also identifies the graph locally with the entire singular set.
+The [conclusion](LEAN/Schauder/Analyticity/TheoremA.lean#L23-L40) concerns the **same** graph and cylinder parameters. It also identifies the graph locally with the entire singular set.
 
 ## From geometry to analyticity
 
@@ -33,11 +33,11 @@ flowchart TD
     result(["Theorem A · Analytic cylindrical strata"])
 ```
 
-**1. Choose coordinates on each slice.** At radius $r$ and spine point $y$, write the surface using a translation $A$, a nearby minimal link with parameter $B$, and a residual normal height $h$. The [annular covering argument](Schauder/Analyticity/GeometricParametrization/AnnularCoverage/SimonAnnulusUniformMass.lean#L60) ensures that these coordinates cover the regular part near the origin. The initial estimates control all three fields together.
+**1. Choose coordinates on each slice.** At radius $r$ and spine point $y$, write the surface using a translation $A$, a nearby minimal link with parameter $B$, and a residual normal height $h$. The [annular covering argument](LEAN/Schauder/Analyticity/GeometricParametrization/AnnularCoverage/SimonAnnulusUniformMass.lean#L60) ensures that these coordinates cover the regular part near the origin. The initial estimates control all three fields together.
 
-**2. Estimate derivatives along the spine.** Stationarity gives three projected equations. The nonlinear source $Q$ is analytic and satisfies $Q(0)=DQ(0)=0$. Splitting the complementary modes into superlinear and exceptional modes gives [four linear estimates](SCHAUDER_PROOF_MAP.md). Their combination controls the solution on a smaller cylinder. Localization costs just one factor of $(R'-R)^{-1}$ per tangential derivative, so Cauchy majorization gives a [factorial bound](Schauder/Analyticity/Deduction/SpineTraces/SimonUnitAnalyticTracesFromFactorials.lean#L84) of the form $C L^m m!$ for derivatives of order $m$.
+**2. Estimate derivatives along the spine.** Stationarity gives three projected equations. The nonlinear source $Q$ is analytic and satisfies $Q(0)=DQ(0)=0$. Splitting the complementary modes into superlinear and exceptional modes gives [four linear estimates](SCHAUDER_PROOF_MAP.md). Their combination controls the solution on a smaller cylinder. Localization costs just one factor of $(R'-R)^{-1}$ per tangential derivative, so Cauchy majorization gives a [factorial bound](LEAN/Schauder/Analyticity/Deduction/SpineTraces/SimonUnitAnalyticTracesFromFactorials.lean#L84) of the form $C L^m m!$ for derivatives of order $m$.
 
-**3. Recover the actual tangent cylinder.** The four traces of $A$, $\partial_r A$, $B$ and $h/r$ at $r=0$ are analytic in $y$. The first is $\Phi_0$. The other three describe a horizontal section of the tangent cylinder. A tilt distorts this section, so the trace of $B$ can differ from $b_y$. The proof undoes the distortion using $D\Phi_0(y)$ and recovers $b_y$ from [finitely many polynomial area moments](Schauder/Analyticity/Deduction/TangentCylinderRecovery/SimonTiltedLabelAnalytic.lean#L99) of the resulting link. [Figure 2.12, p. 30](paper.pdf#page=30) illustrates this step.
+**3. Recover the actual tangent cylinder.** The four traces of $A$, $\partial_r A$, $B$ and $h/r$ at $r=0$ are analytic in $y$. The first is $\Phi_0$. The other three describe a horizontal section of the tangent cylinder. A tilt distorts this section, so the trace of $B$ can differ from $b_y$. The proof undoes the distortion using $D\Phi_0(y)$ and recovers $b_y$ from [finitely many polynomial area moments](LEAN/Schauder/Analyticity/Deduction/TangentCylinderRecovery/SimonTiltedLabelAnalytic.lean#L99) of the resulting link. [Figure 2.12, p. 30](paper.pdf#page=30) illustrates this step.
 
 ## Results by number
 
@@ -47,26 +47,26 @@ For the proof of each estimate, see the [Schauder proof map](SCHAUDER_PROOF_MAP.
 
 | Result in the paper | Lean entry point |
 | --- | --- |
-| [Theorem A, p. 4](paper.pdf#page=4) | [Statement](Schauder/Analyticity/TheoremA.lean#L57) · [Proof from Simon data](Schauder/Analyticity/TheoremAProof.lean#L14) |
-| [Proposition 2.6, p. 18](paper.pdf#page=18) | [Geometric hypotheses supplied to Lean](Schauder/Analyticity/GeometricParametrization/SimonInput/SimonData.lean#L47) |
-| [Lemma 2.7, p. 20](paper.pdf#page=20) | [Restricted support identity from Simon data](Schauder/Analyticity/GeometricParametrization/InitialMixedControl/SimonSliceFromAnnularCoverage.lean#L16) |
-| [Corollary 2.8, p. 22](paper.pdf#page=22) | [Initial mixed bounds and spine traces](Schauder/Analyticity/GeometricParametrization/InitialMixedControl/SimonSliceFromAnnularCoverage.lean#L48) |
-| [Proposition 2.9, p. 24](paper.pdf#page=24) | [System on the unit cylinder](Schauder/Analyticity/ProjectedSystem/StationarySystem/SimonStationaryTangentialSystemSource.lean#L33) · [Analytic source](Schauder/Analyticity/ProjectedSystem/JointAnalyticSource/SimonAnalyticMixedSource.lean#L73) |
-| [Proposition 2.10, p. 25](paper.pdf#page=25) | [Fixed-domain estimate for minimal submanifolds](Schauder/Proposition210Proof.lean#L17) |
-| [Lemma 2.11, p. 26](paper.pdf#page=26) | [Localization in the spine variables](Schauder/Analyticity/SpineLocalization/TangentialLocalizationEstimate.lean#L20) |
-| [Section 2.7.1, p. 27](paper.pdf#page=27) | [Factorial bounds on the stationary slice](Schauder/Analyticity/Deduction/StationaryFactorialBounds/SimonStationaryTangentialPhysicalFactorial.lean#L17) |
-| [Section 2.7.2, p. 29](paper.pdf#page=29) | [Analytic traces](Schauder/Analyticity/Deduction/SpineTraces/SimonUnitAnalyticTracesFromFactorials.lean#L108) · [Recovery of the link parameter](Schauder/Analyticity/Deduction/TangentCylinderRecovery/SimonTiltedLabelAnalytic.lean#L99) |
-| [Lemma 3.1, p. 34](paper.pdf#page=34) | [Analytic family of minimal links](Schauder/Analyticity/GeometricParametrization/LinkFamily/AnalyticCharts/LinkFamilyAnalyticMinimalLinks.lean#L29) · [Normalized analytic family of minimal links](Schauder/Analyticity/GeometricParametrization/LinkFamily/AnalyticCharts/LinkFamilyTheoremA.lean#L98) |
-| [Lemma 4.1, p. 42](paper.pdf#page=42) | [Analytic area density](Schauder/Analyticity/ProjectedSystem/AreaVariation/SimonSliceEuclideanJetDensity.lean#L41) · [Second variation](Schauder/Analyticity/ProjectedSystem/AreaVariation/SimonCompactJacobiArea.lean#L64) |
-| [Proposition 4.2, p. 44](paper.pdf#page=44) | [Translation modes](Schauder/Proposition42Proof.lean#L20) |
-| [Proposition 4.3, p. 47](paper.pdf#page=47) | [Degree-one modes](Schauder/Proposition43Proof.lean#L49) |
-| [Proposition 4.4, p. 49](paper.pdf#page=49) | [Superlinear modes for both models](Schauder/Proposition44Proof.lean#L24) |
-| [Lemma 4.5, p. 49](paper.pdf#page=49) | [Uniform interior estimate on the full spectrum](Schauder/Estimates/Superlinear/Spectral/SuperlinearSpectralInterior.lean#L34) |
+| [Theorem A, p. 4](paper.pdf#page=4) | [Statement](LEAN/Schauder/Analyticity/TheoremA.lean#L57) · [Proof from Simon data](LEAN/Schauder/Analyticity/TheoremAProof.lean#L14) |
+| [Proposition 2.6, p. 18](paper.pdf#page=18) | [Geometric hypotheses supplied to Lean](LEAN/Schauder/Analyticity/GeometricParametrization/SimonInput/SimonData.lean#L47) |
+| [Lemma 2.7, p. 20](paper.pdf#page=20) | [Restricted support identity from Simon data](LEAN/Schauder/Analyticity/GeometricParametrization/InitialMixedControl/SimonSliceFromAnnularCoverage.lean#L16) |
+| [Corollary 2.8, p. 22](paper.pdf#page=22) | [Initial mixed bounds and spine traces](LEAN/Schauder/Analyticity/GeometricParametrization/InitialMixedControl/SimonSliceFromAnnularCoverage.lean#L48) |
+| [Proposition 2.9, p. 24](paper.pdf#page=24) | [System on the unit cylinder](LEAN/Schauder/Analyticity/ProjectedSystem/StationarySystem/SimonStationaryTangentialSystemSource.lean#L33) · [Analytic source](LEAN/Schauder/Analyticity/ProjectedSystem/JointAnalyticSource/SimonAnalyticMixedSource.lean#L73) |
+| [Proposition 2.10, p. 25](paper.pdf#page=25) | [Fixed-domain estimate for minimal submanifolds](LEAN/Schauder/Proposition210Proof.lean#L17) |
+| [Lemma 2.11, p. 26](paper.pdf#page=26) | [Localization in the spine variables](LEAN/Schauder/Analyticity/SpineLocalization/TangentialLocalizationEstimate.lean#L20) |
+| [Section 2.7.1, p. 27](paper.pdf#page=27) | [Factorial bounds on the stationary slice](LEAN/Schauder/Analyticity/Deduction/StationaryFactorialBounds/SimonStationaryTangentialPhysicalFactorial.lean#L17) |
+| [Section 2.7.2, p. 29](paper.pdf#page=29) | [Analytic traces](LEAN/Schauder/Analyticity/Deduction/SpineTraces/SimonUnitAnalyticTracesFromFactorials.lean#L108) · [Recovery of the link parameter](LEAN/Schauder/Analyticity/Deduction/TangentCylinderRecovery/SimonTiltedLabelAnalytic.lean#L99) |
+| [Lemma 3.1, p. 34](paper.pdf#page=34) | [Analytic family of minimal links](LEAN/Schauder/Analyticity/GeometricParametrization/LinkFamily/AnalyticCharts/LinkFamilyAnalyticMinimalLinks.lean#L29) · [Normalized analytic family of minimal links](LEAN/Schauder/Analyticity/GeometricParametrization/LinkFamily/AnalyticCharts/LinkFamilyTheoremA.lean#L98) |
+| [Lemma 4.1, p. 42](paper.pdf#page=42) | [Analytic area density](LEAN/Schauder/Analyticity/ProjectedSystem/AreaVariation/SimonSliceEuclideanJetDensity.lean#L41) · [Second variation](LEAN/Schauder/Analyticity/ProjectedSystem/AreaVariation/SimonCompactJacobiArea.lean#L64) |
+| [Proposition 4.2, p. 44](paper.pdf#page=44) | [Translation modes](LEAN/Schauder/Proposition42Proof.lean#L20) |
+| [Proposition 4.3, p. 47](paper.pdf#page=47) | [Degree-one modes](LEAN/Schauder/Proposition43Proof.lean#L49) |
+| [Proposition 4.4, p. 49](paper.pdf#page=49) | [Superlinear modes for both models](LEAN/Schauder/Proposition44Proof.lean#L24) |
+| [Lemma 4.5, p. 49](paper.pdf#page=49) | [Uniform interior estimate on the full spectrum](LEAN/Schauder/Estimates/Superlinear/Spectral/SuperlinearSpectralInterior.lean#L34) |
 | [Remark 4.6, p. 54](paper.pdf#page=54) | Spectral endpoint example in the paper |
-| [Proposition 4.7, p. 54](paper.pdf#page=54) | [Exceptional modes](Schauder/Proposition47Proof.lean#L9) |
-| [Lemma 4.8, p. 54](paper.pdf#page=54) | [Liouville lemma for bounded strips](Schauder/Estimates/Exceptional/ExceptionalLiouville.lean#L14) |
-| [Proposition 6.9, p. 68](paper.pdf#page=68) | [Fixed-domain estimate for harmonic maps](Schauder/Proposition69Proof.lean#L9) |
-| [Remark 8.2, p. 77](paper.pdf#page=77) | [Translation estimate in radial dimension one](Schauder/Remark82Proof.lean#L17) |
+| [Proposition 4.7, p. 54](paper.pdf#page=54) | [Exceptional modes](LEAN/Schauder/Proposition47Proof.lean#L9) |
+| [Lemma 4.8, p. 54](paper.pdf#page=54) | [Liouville lemma for bounded strips](LEAN/Schauder/Estimates/Exceptional/ExceptionalLiouville.lean#L14) |
+| [Proposition 6.9, p. 68](paper.pdf#page=68) | [Fixed-domain estimate for harmonic maps](LEAN/Schauder/Proposition69Proof.lean#L9) |
+| [Remark 8.2, p. 77](paper.pdf#page=77) | [Translation estimate in radial dimension one](LEAN/Schauder/Remark82Proof.lean#L17) |
 
 ## Harmonic maps and further results
 

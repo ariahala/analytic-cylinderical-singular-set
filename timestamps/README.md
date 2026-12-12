@@ -26,8 +26,11 @@ ots verify "$work/$rev.commit.ots"
 
 The command-line verifier uses a synced local Bitcoin node. You can also use the [web verifier](https://opentimestamps.org/) with the extracted commit file and its receipt.
 
-To check that the current PDF and Lean sources match the timestamped revision, run the following command. An empty diff means they match.
+The library moved into `LEAN/` after this timestamp. Run these commands from the repository root to compare the PDF, the check script and all library sources across the move. Each command exits successfully with no output when the files match.
 
 ```sh
-git diff --exit-code "$rev" -- paper.pdf Schauder Schauder.lean Check.lean
+git diff --exit-code "$rev" -- paper.pdf Check.lean
+git diff --exit-code "$rev:Schauder.lean" HEAD:LEAN/Schauder.lean
+git diff --exit-code "$rev:Schauder" HEAD:LEAN/Schauder
+git diff --exit-code HEAD -- LEAN/
 ```

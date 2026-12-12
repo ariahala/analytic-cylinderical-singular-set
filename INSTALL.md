@@ -38,7 +38,7 @@ Run all remaining commands in this directory, alongside [lean-toolchain](lean-to
 
 ## 3. Download dependencies and build
 
-**Standard setup.** Lake fetches the packages into `.lake/packages/`. The first command downloads precompiled Mathlib files to save time. The second builds the [Schauder library](Schauder.lean) and any dependencies that still need compilation.
+**Standard setup.** Lake fetches the packages into `.lake/packages/`. The first command downloads precompiled Mathlib files to save time. The second builds the [Schauder library](LEAN/Schauder.lean) and any dependencies that still need compilation.
 
 ```sh
 lake exe cache get
@@ -83,16 +83,16 @@ lake env lean Check.lean
 
 These are standard Lean axioms. An unexpected `sorryAx` would indicate reliance on an admitted step. Read the output even if the command exits successfully. The diagnostic reports dependencies without enforcing a list of allowed axioms.
 
-**Mathematical hypotheses are separate.** In [the statement of Theorem A](Schauder/Analyticity/TheoremA.lean), read `theoremAFromSimon` alongside [SimonData](Schauder/Analyticity/GeometricParametrization/SimonInput/SimonData.lean). The proof assumes the geometric conclusions of Proposition 2.6. These enter as hypotheses, so they do not appear in the axiom list. The [proof map](PROOF_MAP.md) describes the scope of the harmonic-map results.
+**Mathematical hypotheses are separate.** In [the statement of Theorem A](LEAN/Schauder/Analyticity/TheoremA.lean), read `theoremAFromSimon` alongside [SimonData](LEAN/Schauder/Analyticity/GeometricParametrization/SimonInput/SimonData.lean). The proof assumes the geometric conclusions of Proposition 2.6. These enter as hypotheses, so they do not appear in the axiom list. The [proof map](PROOF_MAP.md) describes the scope of the harmonic-map results.
 
 ## 5. Explore an individual file
 
-In [VS Code](https://code.visualstudio.com/), install the [Lean 4 extension](https://marketplace.visualstudio.com/items?itemName=leanprover.lean4) and use **File → Open Folder** to open the repository root. Open [TheoremAProof.lean](Schauder/Analyticity/TheoremAProof.lean), place the cursor inside the proof and watch the goals in the Lean Infoview. Use **Go to Definition** on a lemma name to follow the argument.
+In [VS Code](https://code.visualstudio.com/), install the [Lean 4 extension](https://marketplace.visualstudio.com/items?itemName=leanprover.lean4) and use **File → Open Folder** to open the repository root. Open [TheoremAProof.lean](LEAN/Schauder/Analyticity/TheoremAProof.lean), place the cursor inside the proof and watch the goals in the Lean Infoview. Use **Go to Definition** on a lemma name to follow the argument.
 
-To check that file alone after building its imports, run
+Lake uses `LEAN/` as its source directory. To check this file after building its imports, pass the same root to Lean with `-R LEAN`. This preserves the module name `Schauder.Analyticity.TheoremAProof`.
 
 ```sh
-lake env lean Schauder/Analyticity/TheoremAProof.lean
+lake env lean -R LEAN LEAN/Schauder/Analyticity/TheoremAProof.lean
 ```
 
 ## Troubleshooting
