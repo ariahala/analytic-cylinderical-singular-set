@@ -4,11 +4,17 @@
 
 The PDF receipt covers the exact bytes of the article. The commit receipt covers the raw Git commit body, including its tree identifier. This binds the proofs, paper and documentation to the same revision. A separate commit stores that receipt.
 
-## Article with margin links
+## Article with the AI statement and acknowledgments
 
 | Object | Receipt | SHA-256 of stamped bytes |
 | --- | --- | --- |
-| [Article PDF](../paper.pdf) | [paper.pdf.ots](paper.pdf.ots) | `90e9e74c46c6f5b075d2668d2b120f63e3f815e1c6761f42c80d92ed9497261f` |
+| [Article PDF](../paper.pdf) | [paper.pdf.ots](paper.pdf.ots) | `b4a12c1b44044b39716d6be55642d2f72a8da0b95f5581ce769ba0c98e55601e` |
+
+## First article with margin links
+
+| Object | Receipt | SHA-256 of stamped bytes |
+| --- | --- | --- |
+| [Earlier PDF](https://github.com/ariahala/analytic-cylinderical-singular-set/blob/1efb3c362bdca6ea812a067a69df7b8c19cb5653/paper.pdf) | [1efb3c362bdc.paper.pdf.ots](1efb3c362bdca6ea812a067a69df7b8c19cb5653.paper.pdf.ots) | `90e9e74c46c6f5b075d2668d2b120f63e3f815e1c6761f42c80d92ed9497261f` |
 | [Source revision 1efb3c362bdc](https://github.com/ariahala/analytic-cylinderical-singular-set/tree/1efb3c362bdca6ea812a067a69df7b8c19cb5653) | [1efb3c362bdc.commit.ots](1efb3c362bdca6ea812a067a69df7b8c19cb5653.commit.ots) | `ae123346bda54ae7b7b6f2efd190b0337318bd8c2cae7f13e9c1554288bb5227` |
 
 ## Original article and Lean sources
@@ -25,7 +31,7 @@ The **Lean ↗** links in the current article point to this fixed source revisio
 Use the [OpenTimestamps client](https://github.com/opentimestamps/opentimestamps-client) in a full clone of this project. The following commands run from the project root in Bash or Git Bash. They work on copies so the tracked receipts stay unchanged.
 
 ```sh
-rev=1efb3c362bdca6ea812a067a69df7b8c19cb5653
+rev=$(git log -1 --format=%H -- paper.pdf)
 work=$(mktemp -d)
 git cat-file commit "$rev" > "$work/$rev.commit"
 git hash-object -t commit "$work/$rev.commit"
@@ -43,7 +49,7 @@ ots verify -f paper.pdf "$work/paper.pdf.ots"
 ots verify "$work/$rev.commit.ots"
 ```
 
-For the original article and source revision, retrieve the matching bytes from Git.
+For either earlier article, retrieve the matching PDF and commit from Git. The example uses the original revision. Set `old=1efb3c362bdca6ea812a067a69df7b8c19cb5653` to check the first article with margin links.
 
 ```sh
 old=91ec21a6a68b7de28fb7e4c6a856e50d612f6f18
