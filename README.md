@@ -2,7 +2,7 @@
 
 **Aria Halavati and Luca Spolaor**
 
-[Read the paper (PDF)](paper.pdf) · [Lean sources](LEAN/) · [Theorem A proof map](PROOF_MAP.md) · [Schauder proof map](SCHAUDER_PROOF_MAP.md) · [Install and build](INSTALL.md) · [Check the axioms](Check.lean)
+[Read the paper (PDF)](paper.pdf) · [arXiv source (TeX)](paper.tex) · [Lean sources](LEAN/) · [Theorem A proof map](PROOF_MAP.md) · [Schauder proof map](SCHAUDER_PROOF_MAP.md) · [Install and build](INSTALL.md) · [Check the axioms](Check.lean)
 
 How smoothly can a singular set vary near a cylindrical tangent cone? Under the hypotheses of **Theorem A** for minimal submanifolds, the singular set is locally a real-analytic graph and the tangent cylinders vary real analytically along it.
 
@@ -31,6 +31,8 @@ The [Schauder proof map](SCHAUDER_PROOF_MAP.md) follows each spectral block and 
 For a short route through the code, open [the conclusion](LEAN/Schauder/Analyticity/TheoremA.lean#L23-L40), then [the hypotheses and quantified statement](LEAN/Schauder/Analyticity/TheoremA.lean#L45-L61), then [the proof](LEAN/Schauder/Analyticity/TheoremAProof.lean#L14). The fields `analytic_graph` and `analytic_parameters` correspond to the two maps above.
 
 ## Build and verify
+
+The [article source](paper.tex) includes the figures and bibliography. To build it, put the file in an empty directory and run `latexmk -pdf paper.tex`.
 
 The [library entry point](LEAN/Schauder.lean) and [proofs](LEAN/Schauder/) live in `LEAN/`. The library name is `Schauder`, so existing code can still use `import Schauder`.
 
