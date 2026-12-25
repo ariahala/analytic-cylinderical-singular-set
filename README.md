@@ -2,6 +2,8 @@
 
 **Aria Halavati and Luca Spolaor**
 
+[![DOI for all versions](https://zenodo.org/badge/DOI/10.5281/zenodo.25632753.svg)](https://doi.org/10.5281/zenodo.25632753)
+
 [Read the paper (PDF)](paper.pdf) · [arXiv source (TeX)](paper.tex) · [Lean sources](LEAN/) · [Theorem A proof map](PROOF_MAP.md) · [Schauder proof map](SCHAUDER_PROOF_MAP.md) · [Install and build](INSTALL.md) · [Check the axioms](Check.lean)
 
 How smoothly can a singular set vary near a cylindrical tangent cone? Under the hypotheses of **Theorem A** for minimal submanifolds, the singular set is locally a real-analytic graph and the tangent cylinders vary real analytically along it.
@@ -53,6 +55,26 @@ The project uses [Lean 4.36.0](lean-toolchain), [Mathlib 4.36.0](https://github.
 
 ## Citation and timestamp
 
-Aria Halavati and Luca Spolaor, *Higher regularity and analyticity of $C^{1,\alpha}$ singular strata*. When citing the formalization, include the Git revision you checked.
+Aria Halavati and Luca Spolaor (2026). *Higher regularity and analyticity of $C^{1,\alpha}$ singular strata*. Lean 4 formalization and manuscript, version 1.0.0. Zenodo. [10.5281/zenodo.25632754](https://doi.org/10.5281/zenodo.25632754).
+
+Use the DOI above for [v1.0.0](https://github.com/ariahala/analytic-cylinderical-singular-set/releases/tag/v1.0.0) or [10.5281/zenodo.25632753](https://doi.org/10.5281/zenodo.25632753) for the project across all versions. If you checked a different Git revision, include its commit hash.
+
+[BibTeX file](CITATION.bib) · [Citation File Format](CITATION.cff)
+
+```bibtex
+@misc{HalavatiSpolaor2026SingularStrata,
+  author       = {Halavati, Aria and Spolaor, Luca},
+  title        = {Higher regularity and analyticity of {$C^{1,\alpha}$} singular strata},
+  year         = {2026},
+  howpublished = {Zenodo},
+  note         = {Lean 4 formalization and manuscript, version v1.0.0},
+  doi          = {10.5281/zenodo.25632754},
+  url          = {https://doi.org/10.5281/zenodo.25632754}
+}
+```
 
 The [OpenTimestamps receipt](timestamps/) covers the Git revision containing the article and Lean formalization. Follow the verification instructions there to check both.
+
+## License
+
+The authors’ manuscript, Lean formalization and documentation are available under the [Creative Commons Attribution 4.0 International license](LICENSE), matching the Zenodo archive. Third-party dependencies retain their own licenses.

@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+type: software
+message: "Please cite the archived release of the Lean formalization and manuscript. If you checked a different revision, include its Git commit."
+title: "Higher regularity and analyticity of C¹,ᵅ singular strata"
+authors:
+  - family-names: Halavati
+    given-names: Aria
+    affiliation: Bocconi University
+    orcid: "https://orcid.org/0009-0003-1566-8193"
+  - family-names: Spolaor
+    given-names: Luca
+    affiliation: University of California, San Diego
+    orcid: "https://orcid.org/0000-0001-7770-1401"
+version: "v1.0.0"
+date-released: "2026-12-25"
+commit: "c6143a4b3d3a3aeaed42ddca23126f7ca52ad548"
+doi: "10.5281/zenodo.25632754"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25632753"
+    description: "All versions on Zenodo"
+repository-code: "https://github.com/ariahala/analytic-cylinderical-singular-set"
+url: "https://doi.org/10.5281/zenodo.25632754"
+license: CC-BY-4.0

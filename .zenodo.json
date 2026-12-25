@@ -1,0 +1,32 @@
+{
+  "title": "Higher regularity and analyticity of C¹,ᵅ singular strata",
+  "upload_type": "software",
+  "description": "Lean 4 formalization and accompanying manuscript by Aria Halavati and Luca Spolaor.",
+  "creators": [
+    {
+      "name": "Halavati, Aria",
+      "affiliation": "Bocconi University",
+      "orcid": "0009-0003-1566-8193"
+    },
+    {
+      "name": "Spolaor, Luca",
+      "affiliation": "University of California, San Diego",
+      "orcid": "0000-0001-7770-1401"
+    }
+  ],
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "language": "eng",
+  "keywords": [
+    "geometric measure theory",
+    "minimal surfaces",
+    "singular strata",
+    "real analyticity",
+    "Lean 4",
+    "formal verification"
+  ],
+  "grants": [
+    { "id": "10.13039/501100000780::101076411" },
+    { "id": "10.13039/100000001::2044954" }
+  ]
+}
